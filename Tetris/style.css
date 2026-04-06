@@ -1,0 +1,204 @@
+:root {
+    --bg-color: #0b0c10;
+    --glass-bg: rgba(31, 40, 51, 0.4);
+    --glass-border: rgba(69, 162, 158, 0.2);
+    --neon-cyan: #66fcf1;
+    --neon-cyan-dim: #45a29e;
+    --text-primary: #c5c6c7;
+    --text-highlight: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg-color);
+    background-image: 
+        radial-gradient(circle at 15% 50%, rgba(102, 252, 241, 0.05), transparent 25%),
+        radial-gradient(circle at 85% 30%, rgba(102, 252, 241, 0.08), transparent 25%);
+    color: var(--text-primary);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+.game-container {
+    display: flex;
+    gap: 30px;
+    align-items: stretch;
+    max-width: 900px;
+}
+
+.glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.6);
+}
+
+.stats-panel {
+    width: 250px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.brand h1 {
+    font-size: 2.5rem;
+    color: var(--text-highlight);
+    text-shadow: 0 0 10px var(--neon-cyan), 0 0 20px var(--neon-cyan);
+    letter-spacing: 2px;
+    margin-bottom: -5px;
+}
+
+.brand p {
+    font-size: 0.9rem;
+    color: var(--neon-cyan);
+    text-transform: uppercase;
+    letter-spacing: 4px;
+}
+
+.stat-box {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.stat-box span {
+    font-size: 0.8rem;
+    color: var(--neon-cyan-dim);
+    letter-spacing: 1px;
+}
+
+.stat-box .value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text-highlight);
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+}
+
+.next-piece-container {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+}
+
+.next-piece-container span {
+    font-size: 0.8rem;
+    color: var(--neon-cyan-dim);
+    letter-spacing: 1px;
+    align-self: flex-start;
+}
+
+#next-piece {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.instructions {
+    margin-top: 20px;
+    font-size: 0.85rem;
+    color: #888;
+    background: rgba(0, 0, 0, 0.2);
+    padding: 15px;
+    border-radius: 8px;
+}
+
+.instructions p {
+    margin-bottom: 5px;
+}
+.instructions b {
+    color: var(--neon-cyan-dim);
+}
+
+.neon-btn {
+    background: transparent;
+    border: 2px solid var(--neon-cyan);
+    color: var(--neon-cyan);
+    font-family: inherit;
+    font-size: 1.2rem;
+    font-weight: 700;
+    padding: 12px 0;
+    width: 100%;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-top: 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.neon-btn:hover {
+    background: var(--neon-cyan);
+    color: var(--bg-color);
+    box-shadow: 0 0 15px var(--neon-cyan), inset 0 0 10px var(--neon-cyan);
+}
+
+.board-container {
+    padding: 15px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#tetris-board {
+    background: #000;
+    border: 1px solid var(--glass-border);
+    border-radius: 4px;
+    box-shadow: inset 0 0 20px rgba(0,0,0,1);
+}
+
+.overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(11, 12, 16, 0.95);
+    padding: 40px;
+    border-radius: 12px;
+    border: 1px solid var(--neon-cyan);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    box-shadow: 0 0 30px rgba(102, 252, 241, 0.2);
+    z-index: 10;
+}
+
+.overlay.hidden {
+    display: none !important;
+}
+
+.overlay h2 {
+    color: #ff0055;
+    font-size: 2.5rem;
+    text-shadow: 0 0 10px #ff0055;
+}
+
+#pause h2 {
+    color: var(--neon-cyan);
+    text-shadow: 0 0 10px var(--neon-cyan);
+}
+
+.final-score {
+    font-size: 1.2rem;
+}
+.final-score span {
+    font-weight: bold;
+    color: var(--text-highlight);
+}
